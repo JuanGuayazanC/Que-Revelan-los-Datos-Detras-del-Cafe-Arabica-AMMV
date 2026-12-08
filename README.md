@@ -14,7 +14,7 @@ JAIME ROBERTO MUÑOZ LUQUE, Ph.D.
 - ESTEBAN VALENTE ARENAS → [esteban.valente-a@mail.escuelaing.edu.co](mailto:esteban.valente-a@mail.escuelaing.edu.co)  
 
 Analítica y Métodos Multivariados  
-Ingeniería de Sistemas e Ingeniería Estadística  
+Ingeniería Estadística  
 Escuela Colombiana de Ingeniería Julio Garavito  
 2026-2  
 
