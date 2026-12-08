@@ -10,8 +10,8 @@ Aplicación integral de los métodos de analítica multivariada sobre un dataset
 
 JAIME ROBERTO MUÑOZ LUQUE, Ph.D.  
 - [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC) → [juan.guayazan-c@mail.escuelaing.edu.co](mailto:juan.guayazan-c@mail.escuelaing.edu.co)  
-- ESTEBAN VALENTE  
-- DIEGO NOCUA  
+- ESTEBAN VALENTE ARENAS → [esteban.valente-a@mail.escuelaing.edu.co](mailto:esteban.valente-a@mail.escuelaing.edu.co)  
+- DIEGO HERNANDO NOCUA → [diego.nocua-g@mail.escuelaing.edu.co](mailto:diego.nocua-g@mail.escuelaing.edu.co)  
 
 Analítica y Métodos Multivariados  
 Ingeniería de Sistemas e Ingeniería Estadística  
