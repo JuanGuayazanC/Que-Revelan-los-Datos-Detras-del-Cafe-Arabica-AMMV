@@ -5,7 +5,7 @@ library(robustbase)
 dir.create("figuras_presentacion", showWarnings = FALSE)
 out <- function(n) file.path("figuras_presentacion", n)
 
-data <- read.csv("../data/arabica_data_cleaned.csv")
+data <- read.csv("../data/raw/arabica_data_cleaned.csv")
 vars14 <- c("Aroma", "Flavor", "Aftertaste", "Acidity", "Body", "Balance",
             "Uniformity", "Clean.Cup", "Sweetness", "Cupper.Points",
             "Moisture", "Category.One.Defects", "Category.Two.Defects",
@@ -15,7 +15,7 @@ data_f <- data %>%
   filter(!is.na(altitude_mean_meters))
 datos14 <- data_f %>% select(all_of(vars14))
 
-obj <- readRDS("../datos/datos_final_666.rds")
+obj <- readRDS("../data/processed/datos_final_666.rds")
 datos666 <- obj$datos_limpio
 vars8 <- names(datos666)
 

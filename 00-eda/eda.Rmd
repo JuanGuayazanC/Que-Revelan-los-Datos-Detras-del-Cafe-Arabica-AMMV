@@ -11,7 +11,7 @@ output:
     code_folding: hide
     theme: flatly
     df_print: paged
-    css: ../estilos_presentacion.css
+    css: ../assets/estilos.css
 ---
 
 ```{r setup, include=FALSE}
@@ -59,7 +59,7 @@ library(GGally)      # ggpairs
 library(corrplot)    # corrplot
 library(robustbase)  # adjboxStats, mc
 
-data_raw <- read.csv("../data/arabica_data_cleaned.csv")
+data_raw <- read.csv("../data/raw/arabica_data_cleaned.csv")
 
 vars_originales <- c("Aroma","Flavor","Aftertaste","Acidity","Body","Balance",
                      "Uniformity","Clean.Cup","Sweetness","Cupper.Points",
@@ -300,7 +300,7 @@ library(tidyr)
 
 # ── Datos ────────────────────────────────────────────────────────────────────
 
-data <- read.csv("../data/arabica_data_cleaned.csv")
+data <- read.csv("../data/raw/arabica_data_cleaned.csv")
 
 vars_cuantitativas <- c("Aroma", "Flavor", "Aftertaste", "Acidity", "Body",
                         "Balance", "Uniformity", "Clean.Cup", "Sweetness",

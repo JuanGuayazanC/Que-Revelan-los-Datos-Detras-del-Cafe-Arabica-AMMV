@@ -8,7 +8,7 @@ output:
     toc: true
     toc_float: true
     theme: flatly
-    css: ../estilos_presentacion.css
+    css: ../assets/estilos.css
 ---
 
 ```{r setup, include=FALSE}
@@ -18,7 +18,7 @@ tabla <- function(x, ...) kable(x, format.args = list(decimal.mark = ",", big.ma
 fm <- function(x, d = 0) format(round(x, d), nsmall = d, decimal.mark = ",", big.mark = ".")
 
 # Mismo modelo de referencia que app.R
-obj_final <- readRDS("../datos/datos_final_970.rds")
+obj_final <- readRDS("../data/processed/datos_final_970.rds")
 vars_8 <- c("Aroma", "Sabor", "Retrogusto", "Acidez", "Cuerpo", "Balance", "Puntaje.Catador", "Altitud")
 datos_t <- obj_final$datos_limpio[, vars_8]
 pca <- prcomp(datos_t, center = TRUE, scale. = TRUE)
@@ -27,7 +27,7 @@ var_exp <- round(pca$sdev^2 / sum(pca$sdev^2) * 100, 1)
 datos_full <- obj_final$datos_originales[, vars_8]
 
 # Regresión simple puntaje total ~ CP1 (mismo cálculo que app.R)
-raw_csv <- read.csv("../data/arabica_data_cleaned.csv")
+raw_csv <- read.csv("../data/raw/arabica_data_cleaned.csv")
 v14 <- c("Aroma", "Flavor", "Aftertaste", "Acidity", "Body", "Balance", "Uniformity", "Clean.Cup", "Sweetness", "Cupper.Points", "Moisture", "Category.One.Defects", "Category.Two.Defects", "altitude_mean_meters")
 base_csv <- raw_csv[!is.na(raw_csv$altitude_mean_meters) & raw_csv$altitude_mean_meters > 0 & raw_csv$altitude_mean_meters <= 3000, ]
 base_csv <- base_csv[complete.cases(base_csv[, v14]), ]
@@ -78,7 +78,7 @@ Debajo, la aplicación muestra además la varianza por componente, las cargas y 
 
 | Paso | Qué ocurre |
 |---|---|
-| 1. Matriz de referencia | Se leen los 970 lotes de `datos/datos_final_970.rds` (la depuración está en [depuración](../01-pca/depuracion.html)). |
+| 1. Matriz de referencia | Se leen los 970 lotes de `data/processed/datos_final_970.rds` (la depuración está en [depuración](../01-pca/depuracion.html)). |
 | 2. Preprocesamiento | Con 970 lotes ninguna variable supera \|asimetría\| 1, así que **no se aplica Yeo-Johnson**; solo se estandariza. |
 | 3. PCA | `prcomp(..., center = TRUE, scale. = TRUE)` sobre las 8 variables. |
 | 4. Proyección del lote nuevo | Se restan las medias y se divide entre las desviaciones **de los 970 lotes**; el resultado se multiplica por las cargas. |

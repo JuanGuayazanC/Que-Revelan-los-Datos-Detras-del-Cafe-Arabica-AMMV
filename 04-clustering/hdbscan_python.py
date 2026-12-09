@@ -22,7 +22,7 @@ from scipy.stats import skew
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DATA = ROOT / "data" / "arabica_data_cleaned.csv"
+DEFAULT_DATA = ROOT / "data" / "raw" / "arabica_data_cleaned.csv"
 NUMERIC_FEATURES = [
     "Aroma", "Flavor", "Aftertaste", "Acidity", "Body", "Balance",
     "Cupper.Points", "altitude_mean_meters",

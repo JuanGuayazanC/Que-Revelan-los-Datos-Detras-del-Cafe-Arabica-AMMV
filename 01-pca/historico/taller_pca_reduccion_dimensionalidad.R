@@ -9,7 +9,7 @@
 # ------------------------------------------------------------
 # Fuente: Coffee Quality Institute, vía repositorio
 #   https://github.com/jldbc/coffee-quality-database
-#   archivo: data/arabica_data_cleaned.csv
+#   archivo: data/raw/arabica_data_cleaned.csv
 # Observaciones: 1311 lotes de café arábica evaluados por catadores certificados.
 #
 # Variables cuantitativas utilizadas (puntajes de catación, escala 0-10,
@@ -34,7 +34,7 @@
 
 library(dplyr)
 
-data <- read.csv("data/arabica_data_cleaned.csv")
+data <- read.csv("data/raw/arabica_data_cleaned.csv")
 
 vars_cuantitativas <- c("Aroma", "Flavor", "Aftertaste", "Acidity", "Body",
                          "Balance", "Uniformity", "Clean.Cup", "Sweetness",

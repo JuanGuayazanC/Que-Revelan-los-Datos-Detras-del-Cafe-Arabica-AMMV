@@ -11,7 +11,7 @@ output:
     code_folding: hide
     theme: flatly
     df_print: paged
-    css: ../estilos_presentacion.css
+    css: ../assets/estilos.css
 ---
 
 ```{r setup, include=FALSE}
@@ -67,7 +67,7 @@ library(fastDummies)
 library(cluster)
 library(ggplot2)
 
-data_raw <- read.csv("../data/arabica_data_cleaned.csv")
+data_raw <- read.csv("../data/raw/arabica_data_cleaned.csv")
 data_raw$.id_fila <- seq_len(nrow(data_raw))
 
 vars_numericas <- c(
@@ -339,7 +339,7 @@ grafico_kmeans <- fviz_cluster(
   )
 
 ggsave(
-  "../imagenes_presentacion/kmeans_01_clusters.png",
+  "../outputs/presentacion/kmeans_01_clusters.png",
   plot = grafico_kmeans,
   width = 12,
   height = 5.3,
@@ -548,8 +548,8 @@ lotes como ruido en esta matriz; los seis grupos que se presentan vienen del scr
 suppressMessages(library(cluster))
 has_db <- requireNamespace("dbscan", quietly = TRUE)
 res <- list()
-for (base in c("../datos/base_1070.rds", "../datos/base_sin_atipicos.rds")) {
-  tag <- if (base == "../datos/base_1070.rds") "1070" else "sin_atip"
+for (base in c("../data/processed/base_1070.rds", "../data/processed/base_sin_atipicos.rds")) {
+  tag <- if (base == "../data/processed/base_1070.rds") "1070" else "sin_atip"
   X <- as.matrix(readRDS(base)$Z); n <- nrow(X); D <- dist(X)
   cat("\n== base", tag, "n =", n, "\n")
   set.seed(2026)

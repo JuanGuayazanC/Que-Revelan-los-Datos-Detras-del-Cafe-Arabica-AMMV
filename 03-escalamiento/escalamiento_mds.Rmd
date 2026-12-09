@@ -11,7 +11,7 @@ output:
     code_folding: hide
     theme: flatly
     df_print: paged
-    css: ../estilos_presentacion.css
+    css: ../assets/estilos.css
 ---
 
 ```{r setup, include=FALSE}
@@ -22,7 +22,7 @@ fm <- function(x, d = 0) format(round(x, d), nsmall = d, decimal.mark = ",", big
 
 ```{r calculos-previos, include=FALSE}
 # Resultados clave para el resumen (se recalculan y muestran más abajo)
-base0 <- readRDS("../datos/base_1070.rds")
+base0 <- readRDS("../data/processed/base_1070.rds")
 X0 <- as.matrix(base0$Z)
 D0 <- dist(X0, method = "euclidean")
 cm0 <- cmdscale(D0, k = 2, eig = TRUE)
@@ -57,7 +57,7 @@ Cada sección sigue el mismo esquema: *qué se hace y por qué*, *el resultado* 
 
 Se usa la misma base que el resto del proyecto: los 1.070 lotes con altitud válida,
 las **8 variables activas** del PCA (7 sensoriales y altitud), Yeo-Johnson solo en las
-variables con |asimetría| > 1 y estandarización (`datos/base_1070.rds`, generada en
+variables con |asimetría| > 1 y estandarización (`data/processed/base_1070.rds`, generada en
 `01-pca/depuracion.Rmd`). Se excluyen Uniformidad, Taza Limpia y Dulzura por efecto techo,
 igual que en el PCA. Los λ son los de máxima verosimilitud, sin recortarlos a un rango fijo.
 
@@ -68,7 +68,7 @@ un tamaño que `cmdscale` e `isoMDS` manejan sin problema.
 library(dplyr)
 library(ggplot2)
 
-base <- readRDS("../datos/base_1070.rds")
+base <- readRDS("../data/processed/base_1070.rds")
 datos_mds <- as.matrix(base$Z)
 cat("Lotes:", nrow(datos_mds), " Variables:", paste(colnames(datos_mds), collapse = ", "), "\n")
 cat("Variables transformadas con Yeo-Johnson:", paste(base$yj, collapse = ", "), "\n")

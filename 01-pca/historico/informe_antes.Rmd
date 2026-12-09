@@ -33,7 +33,7 @@ Se aplica PCA sobre 1.070 lotes de café arábica con las 14 variables cuantitat
 ```{r datos}
 library(dplyr)
 
-data <- read.csv("../data/arabica_data_cleaned.csv")
+data <- read.csv("../data/raw/arabica_data_cleaned.csv")
 
 vars_cuantitativas <- c("Aroma", "Flavor", "Aftertaste", "Acidity", "Body",
                          "Balance", "Uniformity", "Clean.Cup", "Sweetness",

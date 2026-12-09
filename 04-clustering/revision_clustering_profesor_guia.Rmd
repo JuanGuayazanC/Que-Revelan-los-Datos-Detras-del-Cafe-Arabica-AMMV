@@ -8,7 +8,7 @@ output:
     toc: true
     toc_float: true
     theme: flatly
-    css: ../estilos_presentacion.css
+    css: ../assets/estilos.css
 ---
 
 ```{r setup, include=FALSE}

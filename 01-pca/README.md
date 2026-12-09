@@ -6,9 +6,9 @@ Este módulo documenta la preparación de los datos, el análisis de componentes
 
 | Orden | Informe | ¿Cuándo abrirlo? |
 |---|---|---|
-| 1 | [Depuración: 1.070 → 970 (HTML)](https://juanguayazanc.github.io/analisis-multivariado-cafe-AMMV/01-pca/depuracion.html) | Si preguntan cómo se construyó la matriz final y qué ocurrió en cada etapa. |
-| 2 | [PCA final: 970 lotes y 8 variables (HTML)](https://juanguayazanc.github.io/analisis-multivariado-cafe-AMMV/01-pca/pca_final.html) | Para explicar el modelo oficial, la selección de componentes, los scores, las cargas y el biplot. |
-| 3 | [Secuencia de figuras PCA (HTML)](https://juanguayazanc.github.io/analisis-multivariado-cafe-AMMV/01-pca/figuras_pca.html) | Como apoyo visual secundario. Distingue diagnósticos de 1.070 lotes (base inicial) y de 970 lotes (matriz final). |
+| 1 | [Depuración: 1.070 → 970 (HTML)](https://juanguayazanc.github.io/1070-Lotes-AMMV/01-pca/depuracion.html) | Si preguntan cómo se construyó la matriz final y qué ocurrió en cada etapa. |
+| 2 | [PCA final: 970 lotes y 8 variables (HTML)](https://juanguayazanc.github.io/1070-Lotes-AMMV/01-pca/pca_final.html) | Para explicar el modelo oficial, la selección de componentes, los scores, las cargas y el biplot. |
+| 3 | [Secuencia de figuras PCA (HTML)](https://juanguayazanc.github.io/1070-Lotes-AMMV/01-pca/figuras_pca.html) | Como apoyo visual secundario. Distingue diagnósticos de 1.070 lotes (base inicial) y de 970 lotes (matriz final). |
 
 ## Fuentes reproducibles
 
@@ -33,8 +33,8 @@ La carpeta [`figuras/`](./figuras/) conserva los gráficos y tablas generados en
 
 ## Informes complementarios
 
-- [Métodos exploratorios: Kernel PCA, UMAP, t-SNE y MDS (HTML)](https://juanguayazanc.github.io/analisis-multivariado-cafe-AMMV/01-pca/metodos_exploratorios.html) — comparaciones exploratorias; no reemplazan el PCA oficial ni definen por sí solas grupos.
-- [Guía teórica de reducción dimensional (HTML)](https://juanguayazanc.github.io/analisis-multivariado-cafe-AMMV/01-pca/guia_teorica_reduccion_dimensional.html) — apoyo conceptual.
+- [Métodos exploratorios: Kernel PCA, UMAP, t-SNE y MDS (HTML)](https://juanguayazanc.github.io/1070-Lotes-AMMV/01-pca/metodos_exploratorios.html) — comparaciones exploratorias; no reemplazan el PCA oficial ni definen por sí solas grupos.
+- [Guía teórica de reducción dimensional (HTML)](https://juanguayazanc.github.io/1070-Lotes-AMMV/01-pca/guia_teorica_reduccion_dimensional.html) — apoyo conceptual.
 - [Carpeta de figuras](./figuras/) — gráficos organizados por proceso, secuencia, revisión y exploraciones.
 - [Histórico](./historico/) — scripts e informes de etapas y métodos anteriores; consultar como antecedente, no como resultado oficial vigente.
 

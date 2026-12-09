@@ -11,7 +11,7 @@ output:
     code_folding: hide
     theme: flatly
     df_print: paged
-    css: ../estilos_presentacion.css
+    css: ../assets/estilos.css
 ---
 
 ```{r setup, include=FALSE}
@@ -30,7 +30,7 @@ library(FactoMineR)   # CA(), MCA()
 library(factoextra)   # fviz_ca_*(), fviz_mca_*()
 library(car)
 
-data_raw <- read.csv("../data/arabica_data_cleaned.csv")
+data_raw <- read.csv("../data/raw/arabica_data_cleaned.csv")
 
 vars_originales <- c("Aroma","Flavor","Aftertaste","Acidity","Body","Balance",
                      "Uniformity","Clean.Cup","Sweetness","Cupper.Points",
@@ -288,7 +288,7 @@ library(ggplot2)
 ```
 
 ```{r acm-carga-datos, echo=TRUE, eval=TRUE}
-data_raw <- read.csv("../data/arabica_data_cleaned.csv")
+data_raw <- read.csv("../data/raw/arabica_data_cleaned.csv")
 
 cat("Registros originales:", nrow(data_raw), "\n")
 ```

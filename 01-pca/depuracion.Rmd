@@ -9,7 +9,7 @@ output:
     toc_float: true
     theme: flatly
     code_folding: hide
-    css: ../estilos_presentacion.css
+    css: ../assets/estilos.css
 ---
 
 ```{r setup, include=FALSE}
@@ -35,7 +35,7 @@ Este documento reúne la cadena de depuración que usan los análisis de PCA y l
 | 1 | Base de 1.070 lotes, Yeo-Johnson solo donde hay asimetría y estandarización | Matriz de partida |
 | 2 | Distancia de Mahalanobis sobre la base | Qué lotes son atípicos multivariados |
 | 3 | Una sola pasada del filtro y comprobación del cálculo | 970 lotes |
-| 4 | Matriz final guardada | `datos/datos_final_970.rds` |
+| 4 | Matriz final guardada | `data/processed/datos_final_970.rds` |
 
 # 1. Base de 1.070 lotes y transformación Yeo-Johnson selectiva
 
@@ -54,11 +54,11 @@ Si se estandarizara antes de transformar, los parámetros de la transformación 
 # λ estimados sobre la base de cada análisis. Versión "sin atípicos": Mahalanobis sobre la propia
 # matriz transformada y estandarizada; se re-estiman λ y estandarización sobre el subconjunto.
 suppressMessages(library(car))
-d <- read.csv("../data/arabica_data_cleaned.csv")
+d <- read.csv("../data/raw/arabica_data_cleaned.csv")
 vars14 <- c("Aroma","Flavor","Aftertaste","Acidity","Body","Balance","Uniformity","Clean.Cup","Sweetness","Cupper.Points","Moisture","Category.One.Defects","Category.Two.Defects","altitude_mean_meters")
 b <- d[!is.na(d$altitude_mean_meters) & d$altitude_mean_meters > 0 & d$altitude_mean_meters <= 3000, ]
 b <- b[complete.cases(b[, vars14]), ]
-d0 <- read.csv("../data/arabica_data_cleaned.csv")
+d0 <- read.csv("../data/raw/arabica_data_cleaned.csv")
 vars14 <- c("Aroma","Flavor","Aftertaste","Acidity","Body","Balance","Uniformity","Clean.Cup","Sweetness","Cupper.Points","Moisture","Category.One.Defects","Category.Two.Defects","altitude_mean_meters")
 bb <- d0[!is.na(d0$altitude_mean_meters) & d0$altitude_mean_meters > 0 & d0$altitude_mean_meters <= 3000, ]
 bb <- bb[complete.cases(bb[, vars14]), ]
@@ -82,8 +82,8 @@ md <- mahalanobis(p1070$Z, colMeans(p1070$Z), cov(p1070$Z))
 keep <- md <= qchisq(0.975, 8)
 psin <- preprocess(X8[keep, ])
 
-saveRDS(p1070, "../datos/base_1070.rds")
-saveRDS(psin, "../datos/base_sin_atipicos.rds")
+saveRDS(p1070, "../data/processed/base_1070.rds")
+saveRDS(psin, "../data/processed/base_sin_atipicos.rds")
 
 res1 <- data.frame(
   Base = c("1.070 lotes (antes de retirar atípicos)", "970 lotes (después de retirar atípicos)"),
@@ -101,7 +101,7 @@ tabla(res1, align = "lrl", caption = "Qué se transformó en cada base")
 
 ```{r 2-cadena}
 suppressMessages(library(ggplot2))
-Z <- readRDS("../datos/base_1070.rds")$Z
+Z <- readRDS("../data/processed/base_1070.rds")$Z
 md2 <- mahalanobis(Z, colMeans(Z), cov(Z)); lim <- qchisq(0.975, 8)
 df <- data.frame(l = log10(md2), out = md2 > lim)
 g <- ggplot(df, aes(l, fill = out)) + geom_histogram(bins = 45, color = "white") +
@@ -125,7 +125,7 @@ El filtro se aplica **una sola vez**. Al quitar los extremos la nube se encoge y
 
 ```{r 3-cadena}
 suppressMessages(library(ggplot2))
-b <- readRDS("../datos/base_1070.rds")
+b <- readRDS("../data/processed/base_1070.rds")
 T <- b$trans
 pre <- prcomp(T, center = TRUE, scale. = TRUE)
 lim <- qchisq(0.975, 8)
@@ -142,7 +142,7 @@ dif_max <- max(abs(dm2_pre - md_ref))
 dm2_mal <- rowSums((pre$x / pre$sdev)^2)
 
 # PCA sobre los 970 lotes (λ y estandarización re-estimados sobre el subconjunto)
-psin <- readRDS("../datos/base_sin_atipicos.rds")
+psin <- readRDS("../data/processed/base_sin_atipicos.rds")
 stopifnot(nrow(psin$Z) == sum(!out1))
 pf <- prcomp(psin$Z, center = TRUE, scale. = TRUE)
 
@@ -182,11 +182,11 @@ g3
 
 # 4. Matriz final de 970 lotes
 
-**Qué hacemos.** Se guarda la matriz final en `datos/datos_final_970.rds`, con la estructura que leen [pca_final](pca_final.html), [figuras_pca](figuras_pca.html), los métodos exploratorios y la app de Shiny: datos limpios, variables transformadas (ninguna), índices de los atípicos y datos originales. Los archivos `datos_final_666.rds` y `datos_final_627.rds` de versiones anteriores se eliminaron porque provenían del error de Mahalanobis descrito arriba.
+**Qué hacemos.** Se guarda la matriz final en `data/processed/datos_final_970.rds`, con la estructura que leen [pca_final](pca_final.html), [figuras_pca](figuras_pca.html), los métodos exploratorios y la app de Shiny: datos limpios, variables transformadas (ninguna), índices de los atípicos y datos originales. Los archivos `datos_final_666.rds` y `datos_final_627.rds` de versiones anteriores se eliminaron porque provenían del error de Mahalanobis descrito arriba.
 
 ```{r final970}
-psin <- readRDS("../datos/base_sin_atipicos.rds")
-p1070 <- readRDS("../datos/base_1070.rds")
+psin <- readRDS("../data/processed/base_sin_atipicos.rds")
+p1070 <- readRDS("../data/processed/base_1070.rds")
 md <- mahalanobis(p1070$Z, colMeans(p1070$Z), cov(p1070$Z))
 idx_atipicos <- which(md > qchisq(0.975, 8))
 saveRDS(list(datos_limpio = psin$trans,
@@ -194,7 +194,7 @@ saveRDS(list(datos_limpio = psin$trans,
              lambdas = psin$lambdas,
              idx_atipicos = idx_atipicos,
              datos_originales = psin$raw),
-        "../datos/datos_final_970.rds")
+        "../data/processed/datos_final_970.rds")
 tabla(data.frame(Elemento = c("Lotes retirados", "Matriz final (lotes × variables)", "Variables transformadas con Yeo-Johnson"),
                  Valor = c(sprintf("%d de %d", length(idx_atipicos), nrow(p1070$Z)),
                            sprintf("%d × %d", nrow(psin$trans), ncol(psin$trans)),

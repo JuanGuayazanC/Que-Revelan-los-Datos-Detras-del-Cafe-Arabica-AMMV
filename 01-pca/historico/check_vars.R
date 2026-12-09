@@ -1,5 +1,5 @@
 library(dplyr)
-data <- read.csv("../data/arabica_data_cleaned.csv")
+data <- read.csv("../data/raw/arabica_data_cleaned.csv")
 vars_cuant <- c("Aroma","Flavor","Aftertaste","Acidity","Body","Balance",
                 "Uniformity","Clean.Cup","Sweetness","Cupper.Points","Moisture",
                 "Category.One.Defects","Category.Two.Defects","altitude_mean_meters")

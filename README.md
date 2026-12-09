@@ -1,8 +1,10 @@
-# 📌 Análisis Multivariado de la Calidad del Café Arábica
+# 📌 1.070 lotes
+
+> ¿Qué revelan los datos detrás del café arábica?
 
 > ⚠️ Estado: ***EN DESARROLLO*** Versión académica
 
-Aplicación integral de los métodos de analítica multivariada sobre un dataset real de calidad de café arábica del [Coffee Quality Institute](https://www.coffeeinstitute.org/) (1.070 lotes; 970 tras la depuración). Cada módulo corresponde a un bloque temático del programa y reutiliza el mismo pipeline de preprocesamiento.
+Análisis multivariado de la calidad del café arábica. Aplicación integral de los métodos de analítica multivariada sobre un dataset real de calidad de café arábica del [Coffee Quality Institute](https://www.coffeeinstitute.org/) (1.070 lotes; 970 tras la depuración). Cada módulo corresponde a un bloque temático del programa y reutiliza el mismo pipeline de preprocesamiento.
 
 ---
 
@@ -62,7 +64,7 @@ Escuela Colombiana de Ingeniería Julio Garavito
 
 ### Clonar el repositorio
 ```bash
-git clone https://github.com/JuanGuayazanC/analisis-multivariado-cafe-AMMV.git
+git clone https://github.com/JuanGuayazanC/1070-Lotes-AMMV.git
 ```
 
 ### Requisitos
@@ -84,8 +86,8 @@ py -3.14 -m pip install -r 04-clustering/requirements-hdbscan.txt
 
 | Módulo | Guía de navegación | Informe publicado |
 |---|---|---|
-| **Análisis exploratorio (EDA)** | [00-eda/README.md](./00-eda/README.md) | [Abrir EDA](https://juanguayazanc.github.io/analisis-multivariado-cafe-AMMV/00-eda/eda.html) |
-| **Componentes principales (PCA)** | [01-pca/README.md](./01-pca/README.md) | [Abrir PCA final](https://juanguayazanc.github.io/analisis-multivariado-cafe-AMMV/01-pca/pca_final.html) |
+| **Análisis exploratorio (EDA)** | [00-eda/README.md](./00-eda/README.md) | [Abrir EDA](https://juanguayazanc.github.io/1070-Lotes-AMMV/00-eda/eda.html) |
+| **Componentes principales (PCA)** | [01-pca/README.md](./01-pca/README.md) | [Abrir PCA final](https://juanguayazanc.github.io/1070-Lotes-AMMV/01-pca/pca_final.html) |
 | **Explorador interactivo** | [shiny/README.md](./shiny/README.md) | [Consultar código de la aplicación](./shiny/app.R) |
 
 **Orden recomendado para la sustentación:** EDA → depuración de la matriz → PCA final → exploraciones complementarias → aplicación Shiny.
@@ -114,13 +116,15 @@ Este proyecto no incluye pruebas automatizadas. La cadena de depuración (`01-pc
 
 ## 📁 Estructura del Proyecto
 
-Cada tema tiene su carpeta con su `.Rmd` (el HTML generado es el anexo que se abre si preguntan por ese tema), sus scripts y sus figuras. Los datos intermedios compartidos están en `datos/`.
+Cada tema tiene su carpeta con su `.Rmd` (el HTML generado es el anexo que se abre si preguntan por ese tema), sus scripts y sus figuras. Los datos intermedios compartidos están en `data/processed/`.
 
 ```
-├── data/                               ← CSV original (no modificar)
-├── datos/                              ← .rds intermedios compartidos (leídos por 01-pca y shiny)
-├── presentacion/                       ← guion de la presentación (texto y PDF)
-├── clean_coffee_data.R/.html           ← limpieza inicial del CSV
+├── data/
+│   ├── raw/                            ← CSV originales (no modificar)
+│   └── processed/                      ← .rds intermedios compartidos (leídos por 01-pca y shiny)
+├── R/clean_coffee_data.R               ← limpieza inicial del CSV (se ejecuta desde la raíz)
+├── assets/estilos.css                  ← estilos compartidos de los informes HTML
+├── outputs/presentacion/               ← imágenes de la presentación (las generan los .Rmd de clustering)
 │
 ├── 00-eda/                             ← Semanas 2-3: EDA (README de navegación, eda.Rmd y HTML)
 ├── 01-pca/                             ← PCA, Kernel PCA, t-SNE, UMAP (README con ruta de sustentación)
@@ -146,10 +150,9 @@ Cada tema tiene su carpeta con su `.Rmd` (el HTML generado es el anexo que se ab
 ├── 05-clasificacion/                   ← Semanas 12-13: LDA, QDA, SVM, Random Forest
 ├── 06-regresion/                       ← Semana 14: regresión lineal multivariada
 ├── 07-proyecto-final/                  ← Semanas 15-17: comparación integrada
-├── scraper/                            ← scripts Python de extracción (cada uno con .html)
-├── shiny/
-│   └── app.R / app.html                ← app.R es la fuente Shiny; app.html es solo una representación estática
-└── imagenes_presentacion/              ← imágenes usadas en la presentación
+├── scraper/                            ← scripts Python de extracción
+└── shiny/
+    └── app.R / app.html                ← app.R es la fuente Shiny; app.html es solo una representación estática
 ```
 
 ---
@@ -188,11 +191,11 @@ Antes de empezar, se descargaron y analizaron tres candidatos con Python/pandas 
 
 ## 📊 Estadísticas del Repositorio
 
-![Lenguaje principal](https://img.shields.io/github/languages/top/JuanGuayazanC/analisis-multivariado-cafe-AMMV?style=flat-square)
-![Tamaño del repositorio](https://img.shields.io/github/repo-size/JuanGuayazanC/analisis-multivariado-cafe-AMMV?style=flat-square)
-![Stars](https://img.shields.io/github/stars/JuanGuayazanC/analisis-multivariado-cafe-AMMV?style=flat-square)
-![Forks](https://img.shields.io/github/forks/JuanGuayazanC/analisis-multivariado-cafe-AMMV?style=flat-square)
-![Issues abiertas](https://img.shields.io/github/issues/JuanGuayazanC/analisis-multivariado-cafe-AMMV?style=flat-square)
+![Lenguaje principal](https://img.shields.io/github/languages/top/JuanGuayazanC/1070-Lotes-AMMV?style=flat-square)
+![Tamaño del repositorio](https://img.shields.io/github/repo-size/JuanGuayazanC/1070-Lotes-AMMV?style=flat-square)
+![Stars](https://img.shields.io/github/stars/JuanGuayazanC/1070-Lotes-AMMV?style=flat-square)
+![Forks](https://img.shields.io/github/forks/JuanGuayazanC/1070-Lotes-AMMV?style=flat-square)
+![Issues abiertas](https://img.shields.io/github/issues/JuanGuayazanC/1070-Lotes-AMMV?style=flat-square)
 
 ---
 

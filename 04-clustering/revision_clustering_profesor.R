@@ -9,8 +9,8 @@
 # Salida: figuras/revision_profesor/ (dentro de 04-clustering) y resultados_clustering_profesor.txt
 
 # Ejecutar con 04-clustering/ como directorio de trabajo (las rutas son relativas a esa carpeta).
-if (!file.exists("../data/arabica_data_cleaned.csv"))
-  stop("Ejecute el script desde la carpeta 04-clustering/ (no se encuentra ../data/arabica_data_cleaned.csv).")
+if (!file.exists("../data/raw/arabica_data_cleaned.csv"))
+  stop("Ejecute el script desde la carpeta 04-clustering/ (no se encuentra ../data/raw/arabica_data_cleaned.csv).")
 dir.create("figuras/revision_profesor", recursive = TRUE, showWarnings = FALSE)
 
 suppressMessages({ library(dplyr); library(car); library(cluster) })
@@ -18,7 +18,7 @@ out_txt <- character()
 add <- function(...) out_txt <<- c(out_txt, paste0(...))
 
 # == 1. Matriz de 04-clustering/clustering.Rmd (réplica exacta) ==
-data_raw <- read.csv("../data/arabica_data_cleaned.csv")
+data_raw <- read.csv("../data/raw/arabica_data_cleaned.csv")
 datos_filtrados <- data_raw %>% filter(!is.na(altitude_mean_meters), altitude_mean_meters > 0, altitude_mean_meters <= 3000)
 vars_activas <- c("Aroma", "Flavor", "Aftertaste", "Acidity", "Body", "Balance", "Cupper.Points", "altitude_mean_meters")
 stopifnot(nrow(datos_filtrados) == 1070L)

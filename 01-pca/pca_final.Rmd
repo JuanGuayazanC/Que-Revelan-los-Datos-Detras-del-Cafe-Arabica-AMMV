@@ -10,7 +10,7 @@ output:
     toc_depth: 3
     theme: flatly
     code_folding: hide
-    css: ../estilos_presentacion.css
+    css: ../assets/estilos.css
 ---
 
 ```{r setup, include=FALSE}
@@ -52,14 +52,14 @@ fm <- function(x, d = 0) format(round(x, d), nsmall = d, decimal.mark = ",", big
 **Qué hacemos.** Partimos de la base limpia del Coffee Quality Institute, conservamos los lotes con altitud registrada y menor o igual a 3.000 m, y trabajamos con ocho variables: siete atributos sensoriales (Aroma, Sabor, Retrogusto, Acidez, Cuerpo, Balance y Puntaje del catador) y la altitud. Luego se retiran los atípicos multivariados con la distancia de Mahalanobis, **una sola vez**, con el umbral χ² al 97,5 % y 8 grados de libertad. La cadena completa está en [depuración](depuracion.html).
 
 ```{r sec2}
-d <- read.csv("../data/arabica_data_cleaned.csv")
+d <- read.csv("../data/raw/arabica_data_cleaned.csv")
 vars14 <- c("Aroma","Flavor","Aftertaste","Acidity","Body","Balance","Uniformity","Clean.Cup","Sweetness","Cupper.Points","Moisture","Category.One.Defects","Category.Two.Defects","altitude_mean_meters")
 b <- d[!is.na(d$altitude_mean_meters) & d$altitude_mean_meters > 0 & d$altitude_mean_meters <= 3000, ]
 b <- b[complete.cases(b[, vars14]), ]
 meta <- b[, c("Processing.Method", "Color")]
 X8 <- b[, c("Aroma","Flavor","Aftertaste","Acidity","Body","Balance","Cupper.Points","altitude_mean_meters")]
 names(X8) <- c("Aroma","Sabor","Retrogusto","Acidez","Cuerpo","Balance","Puntaje.Catador","Altitud")
-base <- readRDS("../datos/base_1070.rds")
+base <- readRDS("../data/processed/base_1070.rds")
 lim <- qchisq(0.975, 8)
 # Una sola pasada de Mahalanobis sobre la base de 1.070 transformada y estandarizada.
 # Corrección: el código anterior usaba rowSums((pre$x / pre$sdev)^2), que recicla sdev por filas
@@ -68,7 +68,7 @@ md1070 <- mahalanobis(base$Z, colMeans(base$Z), cov(base$Z))
 out1 <- md1070 > lim
 keep_idx <- which(!out1)
 # Matriz final oficial: 970 lotes. Yeo-Johnson se re-evalúa sobre los 970 con la misma regla (|asimetría| > 1)
-fin <- readRDS("../datos/datos_final_970.rds")
+fin <- readRDS("../data/processed/datos_final_970.rds")
 F970 <- fin$datos_limpio
 names(F970) <- names(X8)
 stopifnot(isTRUE(all.equal(as.matrix(fin$datos_originales), as.matrix(X8[keep_idx, ]), check.attributes = FALSE)))

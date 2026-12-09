@@ -8,7 +8,7 @@ output:
     toc: true
     toc_float: true
     theme: flatly
-    css: ../estilos_presentacion.css
+    css: ../assets/estilos.css
 ---
 
 ```{r setup, include=FALSE}
@@ -47,7 +47,7 @@ Desde cualquier carpeta, con Python y los paquetes de `requirements-hdbscan.txt`
 py 04-clustering/hdbscan_python.py
 ```
 
-El script lee `data/arabica_data_cleaned.csv`, no recibe objetos del análisis en R y escribe tres archivos en `04-clustering/`: `hdbscan_resultados.csv` (etiqueta, probabilidad y puntaje de atipicidad por lote), `hdbscan_tamanos.csv` (tamaño de cada grupo) y `hdbscan_clusters.png` (gráfico PC1–PC2). Opciones útiles: `--min-cluster-size` y `--min-samples` (ambos 10 por defecto) y `--no-plot`.
+El script lee `data/raw/arabica_data_cleaned.csv`, no recibe objetos del análisis en R y escribe tres archivos en `04-clustering/`: `hdbscan_resultados.csv` (etiqueta, probabilidad y puntaje de atipicidad por lote), `hdbscan_tamanos.csv` (tamaño de cada grupo) y `hdbscan_clusters.png` (gráfico PC1–PC2). Opciones útiles: `--min-cluster-size` y `--min-samples` (ambos 10 por defecto) y `--no-plot`.
 
 # Cómo funciona
 

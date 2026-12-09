@@ -1,5 +1,5 @@
 /* Estilos para proyectar los informes HTML (tema flatly de base).
-   Se cargan con `css: ../estilos_presentacion.css` en el encabezado de cada Rmd. */
+   Se cargan con `css: ../assets/estilos.css` en el encabezado de cada Rmd. */
 
 body { font-size: 18px; line-height: 1.6; }
 

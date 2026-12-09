@@ -11,7 +11,7 @@ Esta carpeta contiene la aplicación Shiny que permite modificar los valores de 
 ## Ejecutar localmente
 
 1. Abre el proyecto de R desde la raíz del repositorio.
-2. Verifica que existan los archivos datos/datos_final_970.rds y data/arabica_data_cleaned.csv (este último se usa para el panel de regresión).
+2. Verifica que existan los archivos data/processed/datos_final_970.rds y data/raw/arabica_data_cleaned.csv (este último se usa para el panel de regresión).
 3. Instala las dependencias de R utilizadas por la aplicación:
 
 ```r
@@ -24,9 +24,9 @@ install.packages(c("shiny", "dplyr", "ggplot2", "car"))
 shiny::runApp("shiny")
 ```
 
-Si la aplicación no encuentra el archivo RDS, verifica que el directorio de trabajo sea la raíz del repositorio y que exista `datos/datos_final_970.rds`. No cambies la ruta relativa del código sin ajustar también la estructura de ejecución.
+Si la aplicación no encuentra el archivo RDS, verifica que el directorio de trabajo sea la raíz del repositorio y que exista `data/processed/datos_final_970.rds`. No cambies la ruta relativa del código sin ajustar también la estructura de ejecución.
 
-La aplicación carga la matriz de referencia desde ../datos/datos_final_970.rds, por lo que debe conservarse esa estructura relativa de carpetas. El archivo `app.html` es una guía estática: se regenera con `rmarkdown::render("shiny/app_guia.Rmd", output_file = "app.html")` cuando cambie la aplicación.
+La aplicación carga la matriz de referencia desde ../data/processed/datos_final_970.rds, por lo que debe conservarse esa estructura relativa de carpetas. El archivo `app.html` es una guía estática: se regenera con `rmarkdown::render("shiny/app_guia.Rmd", output_file = "app.html")` cuando cambie la aplicación.
 
 ## Qué representa la clasificación
 

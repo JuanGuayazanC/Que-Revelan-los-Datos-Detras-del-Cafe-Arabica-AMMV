@@ -1,5 +1,5 @@
 # Figuras del PCA final (970 lotes, 8 variables) para las diapositivas.
-# Lee la matriz final `datos/datos_final_970.rds` que produce depuracion.Rmd y guarda
+# Lee la matriz final `data/processed/datos_final_970.rds` que produce depuracion.Rmd y guarda
 # el codo, el mapa de cargas y el biplot, con fondo transparente, en figuras/pca_revision/.
 # Ejecutar desde cualquier carpeta:  Rscript 01-pca/generar_figuras_presentacion_pca.R
 

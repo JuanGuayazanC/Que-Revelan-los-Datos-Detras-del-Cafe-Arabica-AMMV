@@ -1,8 +1,11 @@
+# Limpieza inicial del CSV del Coffee Quality Institute (script de jldbc/coffee-quality-database).
+# Se ejecuta desde la raíz del repositorio: lee y escribe en data/raw/.
+
 library(dplyr)
 library(stringr)
 library(digest)
 
-df = read.csv('/Users/jledoux/Documents/projects/coffee-quality-database/data/arabica_ratings_raw.csv')
+df = read.csv('data/raw/arabica_ratings_raw.csv')
 
 df$X = NULL
 df$X.1 = NULL
@@ -930,12 +933,12 @@ df$alt_high = NULL
 df$alt_mean = NULL
 df$Notes = NULL
 
-write.csv(df,file='/Users/jledoux/Documents/projects/coffee-quality-database/data/arabica_data_cleaned.csv')
+write.csv(df,file='data/raw/arabica_data_cleaned.csv')
 
 ########################################
 # repeat for robustas
 ########################################
-df = read.csv('/Users/jledoux/Documents/projects/coffee-quality-database/data/robusta_ratings_raw.csv')
+df = read.csv('data/raw/robusta_ratings_raw.csv')
 
 
 df$X = NULL
@@ -1858,5 +1861,5 @@ df$alt_high = NULL
 df$alt_mean = NULL
 df$Notes = NULL
 
-write.csv(df,file='/Users/jledoux/Documents/projects/coffee-quality-database/data/robusta_data_cleaned.csv')
+write.csv(df,file='data/raw/robusta_data_cleaned.csv')
 

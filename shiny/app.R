@@ -6,10 +6,10 @@ library(car)
 # ── Preprocesamiento ──────────────────────────────────────────────────────────
 
 # ── Matriz final de 970 lotes (pipeline oficial, misma que el informe) ─────
-# Cargada desde datos/datos_final_970.rds: ya incluye la depuración de atípicos
+# Cargada desde data/processed/datos_final_970.rds: ya incluye la depuración de atípicos
 # (1.070 → 970, distancia de Mahalanobis corregida). Con esos 970 lotes ninguna
 # variable supera |asimetría| > 1, así que no se aplica Yeo-Johnson (lambdas vacías).
-obj_final <- readRDS("../datos/datos_final_970.rds")
+obj_final <- readRDS("../data/processed/datos_final_970.rds")
 
 # El objeto ya trae las 8 variables con nombres en español.
 vars_8 <- c("Aroma", "Sabor", "Retrogusto", "Acidez",
@@ -36,7 +36,7 @@ datos_full <- obj_final$datos_originales[, vars_8]
 # depuración y sin los lotes atípicos, por idx_atipicos) y se ajusta una recta
 # sobre el score de CP1. Es descriptiva: el puntaje total se construye sumando
 # los atributos sensoriales, así que no es una predicción independiente.
-raw_csv <- read.csv("../data/arabica_data_cleaned.csv")
+raw_csv <- read.csv("../data/raw/arabica_data_cleaned.csv")
 vars14_csv <- c("Aroma", "Flavor", "Aftertaste", "Acidity", "Body", "Balance",
                 "Uniformity", "Clean.Cup", "Sweetness", "Cupper.Points",
                 "Moisture", "Category.One.Defects", "Category.Two.Defects",

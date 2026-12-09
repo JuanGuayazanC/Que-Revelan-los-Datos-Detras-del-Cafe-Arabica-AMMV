@@ -44,7 +44,7 @@ Se aplican y comparan cuatro métodos de reducción de dimensionalidad — **PCA
 
 # 2. Selección del conjunto de datos
 
-**Fuente:** [Coffee Quality Institute](https://database.coffeeinstitute.org/), vía el repositorio [jldbc/coffee-quality-database](https://github.com/jldbc/coffee-quality-database) (archivo `data/arabica_data_cleaned.csv`).
+**Fuente:** [Coffee Quality Institute](https://database.coffeeinstitute.org/), vía el repositorio [jldbc/coffee-quality-database](https://github.com/jldbc/coffee-quality-database) (archivo `data/raw/arabica_data_cleaned.csv`).
 
 **Observaciones:** 1311 lotes de café arábica evaluados por catadores certificados (Q Graders).
 
@@ -67,7 +67,7 @@ Se **excluye `Total.Cup.Points`** del conjunto activo porque es, por construcci�
 ```{r datos}
 library(dplyr)
 
-data <- read.csv("../data/arabica_data_cleaned.csv")
+data <- read.csv("../data/raw/arabica_data_cleaned.csv")
 
 vars_cuantitativas <- c("Aroma", "Flavor", "Aftertaste", "Acidity", "Body",
                          "Balance", "Uniformity", "Clean.Cup", "Sweetness",

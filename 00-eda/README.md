@@ -4,7 +4,7 @@ Este módulo describe la estructura y el comportamiento inicial de los datos de 
 
 ## Informe para consultar
 
-- [Abrir informe EDA (HTML)](https://juanguayazanc.github.io/analisis-multivariado-cafe-AMMV/00-eda/eda.html)
+- [Abrir informe EDA (HTML)](https://juanguayazanc.github.io/1070-Lotes-AMMV/00-eda/eda.html)
 - [Consultar fuente reproducible (R Markdown)](./eda.Rmd)
 
 ## Cómo está organizado el análisis

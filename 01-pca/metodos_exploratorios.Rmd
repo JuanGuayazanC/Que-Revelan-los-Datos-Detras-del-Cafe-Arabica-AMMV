@@ -9,7 +9,7 @@ output:
     toc_float: true
     theme: flatly
     code_folding: hide
-    css: ../estilos_presentacion.css
+    css: ../assets/estilos.css
 ---
 
 ```{r setup, include=FALSE}
@@ -117,8 +117,8 @@ kpca_base <- function(X, carpeta_fig, p = ncol(X)) {
 ```{r exp1}
 set.seed(2026)
 res_kp <- list()
-for (base in c("../datos/base_1070.rds", "../datos/base_sin_atipicos.rds")) {
-  tag <- if (base == "../datos/base_1070.rds") "1070" else "sin_atip"
+for (base in c("../data/processed/base_1070.rds", "../data/processed/base_sin_atipicos.rds")) {
+  tag <- if (base == "../data/processed/base_1070.rds") "1070" else "sin_atip"
   X <- readRDS(base)$Z
   tabla <- kpca_base(X, sprintf("figuras/exploratorios/kpca_%s", tag))
   res_kp[[tag]] <- tabla
@@ -174,7 +174,7 @@ library(Rtsne)
 library(uwot)
 
 set.seed(2026)
-obj <- readRDS("../datos/datos_final_970.rds")
+obj <- readRDS("../data/processed/datos_final_970.rds")
 datos <- obj$datos_limpio
 X <- scale(datos)
 p <- ncol(datos)
@@ -247,7 +247,7 @@ plot(um5[, 1], um5[, 2], pch = 19, cex = 0.5, col = adjustcolor("purple", 0.5),
      xlab = "UMAP1", ylab = "UMAP2", main = "UMAP (vecinos = 5)")
 dev.off()
 
-saveRDS(res, "../datos/resultados_taller_970.rds")
+saveRDS(res, "../data/processed/resultados_taller_970.rds")
 cat("Varianza total (traza de R):", round(res$varianza_total, 3), "\n")
 cat("Varianza generalizada (det R):", signif(res$varianza_generalizada, 3), "\n")
 cat("PCA % varianza:", round(res$pca_var[1:4], 1), "\n")
@@ -281,8 +281,8 @@ knitr::include_graphics(c('figuras/taller_970/tsne_perp5.png', 'figuras/taller_9
 UMAP con 15 y 5 vecinos; t-SNE con perplejidad 30 y 5.
 
 ```{r exp5}
-for (base in c("../datos/base_1070.rds", "../datos/base_sin_atipicos.rds")) {
-  tag <- if (base == "../datos/base_1070.rds") "1070" else "sin_atip"
+for (base in c("../data/processed/base_1070.rds", "../data/processed/base_sin_atipicos.rds")) {
+  tag <- if (base == "../data/processed/base_1070.rds") "1070" else "sin_atip"
   X <- as.matrix(readRDS(base)$Z)
   n <- nrow(X)
 
@@ -323,8 +323,8 @@ Escalamiento multidimensional sobre 1.070 lotes y sobre 970 lotes sin atípicos.
 ```{r exp6}
 suppressMessages(library(MASS))
 mds_res <- data.frame()
-for (base in c("../datos/base_1070.rds", "../datos/base_sin_atipicos.rds")) {
-  tag <- if (base == "../datos/base_1070.rds") "1070" else "sin_atip"
+for (base in c("../data/processed/base_1070.rds", "../data/processed/base_sin_atipicos.rds")) {
+  tag <- if (base == "../data/processed/base_1070.rds") "1070" else "sin_atip"
   X <- as.matrix(readRDS(base)$Z); n <- nrow(X)
 
   D <- dist(X)
@@ -359,7 +359,7 @@ knitr::include_graphics(c('figuras/exploratorios/mds_1070/mds_no_metrico.png', '
 Versión con zoom de la configuración de MDS sobre 1.070 lotes.
 
 ```{r exp7}
-X <- as.matrix(readRDS("../datos/base_1070.rds")$Z)
+X <- as.matrix(readRDS("../data/processed/base_1070.rds")$Z)
 set.seed(2026)
 nm <- isoMDS(dist(X), k = 2, trace = FALSE)
 p <- nm$points

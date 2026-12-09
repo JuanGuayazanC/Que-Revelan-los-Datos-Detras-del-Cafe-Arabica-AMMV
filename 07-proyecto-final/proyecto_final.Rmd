@@ -43,7 +43,7 @@ library(randomForest)
 library(caret)
 library(cluster)   # silhouette()
 
-data_raw <- read.csv("../data/arabica_data_cleaned.csv")
+data_raw <- read.csv("../data/raw/arabica_data_cleaned.csv")
 
 vars_orig <- c("Aroma","Flavor","Aftertaste","Acidity","Body","Balance",
                "Uniformity","Clean.Cup","Sweetness","Cupper.Points",
