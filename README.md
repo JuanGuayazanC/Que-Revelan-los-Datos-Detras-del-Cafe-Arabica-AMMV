@@ -9,12 +9,12 @@ Análisis multivariado de 1.070 lotes de café arábica. Aplicación integral de
 ## 👥 Autores
 
 JAIME ROBERTO MUÑOZ LUQUE, Ph.D.  
-- [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC) → [juan.guayazan-c@mail.escuelaing.edu.co](mailto:juan.guayazan-c@mail.escuelaing.edu.co)  
-- DIEGO HERNANDO NOCUA → [diego.nocua-g@mail.escuelaing.edu.co](mailto:diego.nocua-g@mail.escuelaing.edu.co)  
-- ESTEBAN VALENTE ARENAS → [esteban.valente-a@mail.escuelaing.edu.co](mailto:esteban.valente-a@mail.escuelaing.edu.co)  
+- [JUAN SEBASTIÁN GUAYAZÁN CLAVIJO](https://github.com/JuanGuayazanC)  
+- DIEGO HERNANDO NOCUA  
+- ESTEBAN VALENTE ARENAS  
 
 Analítica y Métodos Multivariados  
-Coordinación de Ingeniería Estadística  
+Coordinación Ingeniería Estadística  
 Programa de Ingeniería Estadística  
 Escuela Colombiana de Ingeniería Julio Garavito  
 2026-2  
